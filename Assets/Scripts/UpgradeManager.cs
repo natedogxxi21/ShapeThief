@@ -122,13 +122,13 @@ public class UpgradeManager : MonoBehaviour
 
         UpgradeData.HasSmokeBomb = true;
         smokeBombObtained = true;
-
+		HUD.Instance.smokeButton.button.interactable = true;
        
     }
 
     public void UseSmokeBomb()
     {
-        guards = Object.FindObjectsByType<GuardVision>(FindObjectsInactive.Exclude);
+        guards = FindObjectsByType<GuardVision>(FindObjectsInactive.Exclude);
         if (!UpgradeData.HasSmokeBomb)
             return;
 
@@ -137,7 +137,8 @@ public class UpgradeManager : MonoBehaviour
             return;
         }
         UpgradeData.HasSmokeBomb = false;
-        smokeBombObtained = false;
+		smokeBombObtained = false;
+		HUD.Instance.smokeButton.button.interactable = false;
 
         SmokeBomb.transform.position = Player.position;
         SmokeBomb.Stop();

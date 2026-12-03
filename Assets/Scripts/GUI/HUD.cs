@@ -13,6 +13,7 @@ public partial class HUD : MonoBehaviour
 	[SerializeField] ScreenButton shiftButton;
 	[SerializeField] ScreenButton storeButton;
 	[SerializeField] ScreenButton runButton;
+	public ScreenButton smokeButton;
 	[SerializeField] TMP_Text moneyCounterText;
 	[SerializeField] private TMP_Text levelCounterText;
 	private Coroutine levelDisplayCoroutine;
@@ -44,6 +45,7 @@ public partial class HUD : MonoBehaviour
 		inventoryButton.button.onClick.AddListener(InventoryButtonPressed);
 		inventoryCloseButton.onClick.AddListener(() => { SetInventoryOpen(false); });
 		runButton.button.onClick.AddListener(RunButtonPressed);
+		smokeButton.button.onClick.AddListener(UseSmokeBomb);
 		PlayerShift.Instance.OnShift.AddListener(OnShiftEvent);
 		PlayerShift.Instance.OnCollect.AddListener(OnStoreEvent);
 		PlayerStats.OnMoneyChanged.AddListener(OnMoneyChanged);
