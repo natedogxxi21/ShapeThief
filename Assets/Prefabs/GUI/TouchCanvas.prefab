@@ -480,8 +480,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 3092843586851202803}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.21365087, y: 0.34928244}
-  m_AnchorMax: {x: 0.78231674, y: 0.76887023}
+  m_AnchorMin: {x: 0.056761075, y: 0.34928244}
+  m_AnchorMax: {x: 0.94429874, y: 0.80882454}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -524,8 +524,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4278190080
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -2265,7 +2265,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eb5212e3c7b157c408e5d78c0c90bf5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CountdownTimer
-  timeRemaining: 60
+  timeRemaining: 180
   timerIsRunning: 0
   shakeStrength: 5
   timerText: {fileID: 6426980794540341402}
@@ -2362,7 +2362,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 72
+  m_fontSize: 65.3
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -2501,7 +2501,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 145
+  m_fontSize: 140.7
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -2638,7 +2638,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 72
+  m_fontSize: 67.25
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -3598,6 +3598,14 @@ PrefabInstance:
     m_TransformParent: {fileID: 3092843586851202803}
     m_Modifications:
     - target: {fileID: 44232037299227570, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
+      propertyPath: SmokeBomb
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 44232037299227570, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
+      propertyPath: extraTime
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 44232037299227570, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
       propertyPath: countdownTimer
       value: 
       objectReference: {fileID: 3836853327721848896}
@@ -3819,7 +3827,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4791142249449652943, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
       propertyPath: m_fontSize
-      value: 50.9
+      value: 72
       objectReference: {fileID: 0}
     - target: {fileID: 5174083068648392205, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
       propertyPath: m_fontSize
@@ -3887,6 +3895,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 7796565741285319445, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
+    - {fileID: 6031769274705564557, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
