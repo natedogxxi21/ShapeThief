@@ -259,20 +259,7 @@ public partial class HUD : MonoBehaviour
 		}
 	}
 
-	/*public void AddSmokeBombToInventory()
-	{
-		if (smokeBombInventoryButton != null)
-		{
-			if (inventoryPropButtonPrefab == null || inventoryPanelContents == null)
-			{
-				return;
-			}
-		}
-		smokeBombInventoryButton = Instantiate(inventoryPropButtonPrefab, inventoryPanelContents);
-		smokeBombInventoryButton.name = "Smoke Bomb";
-		smokeBombInventoryButton.transform.GetChild(1).GetComponent<TMP_Text>().text = "Smoke Bomb";
-		smokeBombInventoryButton.GetComponent<Button>().onClick.AddListener(UseSmokeBomb);
-	}*/
+	
 
 	void UseSmokeBomb()
 	{
@@ -282,15 +269,7 @@ public partial class HUD : MonoBehaviour
 			upgradeManager.UseSmokeBomb();
 	}
 
-	/*public void RemoveSmokeBombFromInventory()
-	{
-		if (smokeBombInventoryButton == null)
-			return;
 
-		Destroy(smokeBombInventoryButton);
-		smokeBombInventoryButton = null;
-		SetInventoryOpen(false);
-	}*/
 
 
 	//this is for the level display that shows what level the player is on!
@@ -307,7 +286,7 @@ public partial class HUD : MonoBehaviour
         levelCounterText.text = "LEVEL " + level;
         levelCounterText.gameObject.SetActive(true);
 
-        yield return new WaitForSeconds(4f);
+        yield return new WaitForSeconds(2f);
 
         levelCounterText.gameObject.SetActive(false);
 

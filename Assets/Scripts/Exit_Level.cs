@@ -34,7 +34,7 @@ public class Exit_Level : MonoBehaviour
 		nextUpgradeMoney = PlayerStats.Money + additionalMoneyRequired;
 
 		levelHighScore = 1;
-		currentLevel = 1;
+		
 
 
 		if (objectiveText != null)
@@ -166,11 +166,11 @@ public class Exit_Level : MonoBehaviour
 			levelHighScore++;
 		}
 
+		print(currentLevel);
 		if (currentLevel >= 1)
 		{
 			currentLevel++;
 		}
-
 		HUD.Instance.ShowLevel(currentLevel);
 
 		Debug.Log("LEVEL UP");
