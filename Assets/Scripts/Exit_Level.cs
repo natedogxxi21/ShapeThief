@@ -7,7 +7,7 @@ using System.Collections;
 public class Exit_Level : MonoBehaviour
 {
 	[Header("Exit Requirements")]
-	[SerializeField] private int additionalMoneyRequired = 20;
+	[SerializeField] public int additionalMoneyRequired = 20;
 	[SerializeField] private GameObject seeBehindPad;
 	[SerializeField] private bool isTutorial;
 

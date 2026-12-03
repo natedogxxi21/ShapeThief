@@ -250,7 +250,7 @@ GameObject:
   - component: {fileID: 1078405620343207032}
   m_Layer: 0
   m_Name: ExitPad
-  m_TagString: Untagged
+  m_TagString: ExitLevel
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

@@ -2,7 +2,9 @@ using UnityEngine;
 
 public class LootProp : MonoBehaviour
 {
-	[SerializeField] protected int lootValue;
+	[SerializeField] public int lootValue;
+
+
 	[SerializeField] protected AudioClip collectClip;
 	[SerializeField] protected AudioClip collisionClip;
 	protected bool collected;

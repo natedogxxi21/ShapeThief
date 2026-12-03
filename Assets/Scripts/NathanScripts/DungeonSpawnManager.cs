@@ -24,9 +24,13 @@ public class DungeonSpawnManager : MonoBehaviour
     [Range(0f, 1f)]
     public float itemSpawnChance = 0.5f;
 
+    public float LootRequirement = 0f;
     public int minItemsPerRoom = 1;
     public int maxItemsPerRoom = 2;
 
+    Exit_Level exitLevel;  
+    //public Exit_Level additionalMoneyRequired;
+      
     //Object Spawning
     [Header("Room Props")]
     public List<PropSpawnSettings> props = new List<PropSpawnSettings>();
@@ -62,7 +66,21 @@ public class DungeonSpawnManager : MonoBehaviour
         public float verticalOffset = 0.5f;   
 
     }
+    LootProp lootProp; 
 
+    void Start()
+    {
+        exitLevel = GameObject.FindGameObjectWithTag("ExitLevel").GetComponent<Exit_Level>();
+        int money = exitLevel.additionalMoneyRequired;
+        lootProp = GetComponent<LootProp>();
+
+    }    
+
+    public void SetLootRequirement(float lootRequirement)
+    {
+       // LootRequirement = lootRequirement;
+       // lootRequirement = Exit_Level.additionalMoneyRequired + Exit_Level.additionalMoneyRequired/ 3;
+    }
     
     public void Initialize(List<RoomGrid> grids)
     {
@@ -140,13 +158,19 @@ public class DungeonSpawnManager : MonoBehaviour
         }
     }
 
-    private void SpawnItems(RoomGrid roomGrid)
+    public void SpawnItems(RoomGrid roomGrid)
     {
         if (itemPrefab == null)
         return;
 
+        //If LootRequirement is reached, return. No more loot will spawn.
+       // if (LootRequirement >= exitLevel.additionalMoneyRequired)
+       //{
+       //     Debug.Log("LootRequirement is met, no more loot will be spawned.");
+       //     return;
+       // }
 
-        //Decides of the room will get enemies
+        //Decides if the room will get items
         if (Random.value > itemSpawnChance)
         return;
 
@@ -170,6 +194,8 @@ public class DungeonSpawnManager : MonoBehaviour
             Quaternion.identity,
             transform
             );
+
+            LootRequirement += 20;
 
             cell.IsOccupied = true;
         }
