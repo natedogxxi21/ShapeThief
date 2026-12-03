@@ -127,7 +127,6 @@ public partial class PlayerShift : MonoBehaviour
 		shiftMeshFilter.mesh = prop.mesh;
 		shiftMeshRenderer.material = prop.material;
 		targetShiftObjectScale = prop.scale;
-		HUD.Instance.AddToInventory(prop);
 		StartCoroutine(ShiftCoroutine(!Shifted));
 
 		return true;

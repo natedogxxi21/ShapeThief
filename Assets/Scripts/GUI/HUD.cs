@@ -210,6 +210,7 @@ public partial class HUD : MonoBehaviour
 		if (inventory.Count < 5)
 		{
 			inventory.Add(prop);
+			print("add");
 			RedrawInventory();
 		}
 		else { Debug.LogWarning("Not enough space to add " + prop.name + " to inventory!"); }

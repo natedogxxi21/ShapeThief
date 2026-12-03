@@ -2041,6 +2041,7 @@ MonoBehaviour:
   inventoryPanel: {fileID: 9022734541147901699}
   inventoryPanelContents: {fileID: 80298895752865450}
   inventoryPropButtonPrefab: {fileID: 4933636395806931466, guid: 376bc094a6e8a4c8b80fe55e9adb7c33, type: 3}
+  inventorySlotPrefab: {fileID: 4933636395806931466, guid: 14628cb04cbf24aa19b92a3fb677fb21, type: 3}
   smokeBombInventoryButton: {fileID: 0}
   collectSymbol: {fileID: 6463824368668065254}
   reservedRects:
