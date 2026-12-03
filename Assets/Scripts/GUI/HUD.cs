@@ -257,7 +257,7 @@ public partial class HUD : MonoBehaviour
 		}
 	}
 
-	public void AddSmokeBombToInventory()
+	/*public void AddSmokeBombToInventory()
 	{
 		if (smokeBombInventoryButton != null)
 		{
@@ -268,9 +268,9 @@ public partial class HUD : MonoBehaviour
 		}
 		smokeBombInventoryButton = Instantiate(inventoryPropButtonPrefab, inventoryPanelContents);
 		smokeBombInventoryButton.name = "Smoke Bomb";
-		smokeBombInventoryButton.transform.GetChild(0).GetComponent<TMP_Text>().text = "Smoke Bomb";
+		smokeBombInventoryButton.transform.GetChild(1).GetComponent<TMP_Text>().text = "Smoke Bomb";
 		smokeBombInventoryButton.GetComponent<Button>().onClick.AddListener(UseSmokeBomb);
-	}
+	}*/
 
 	void UseSmokeBomb()
 	{
@@ -280,7 +280,7 @@ public partial class HUD : MonoBehaviour
 			upgradeManager.UseSmokeBomb();
 	}
 
-	public void RemoveSmokeBombFromInventory()
+	/*public void RemoveSmokeBombFromInventory()
 	{
 		if (smokeBombInventoryButton == null)
 			return;
@@ -288,7 +288,7 @@ public partial class HUD : MonoBehaviour
 		Destroy(smokeBombInventoryButton);
 		smokeBombInventoryButton = null;
 		SetInventoryOpen(false);
-	}
+	}*/
 
 
 	//this is for the level display that shows what level the player is on!
