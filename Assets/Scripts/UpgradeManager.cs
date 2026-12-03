@@ -41,7 +41,7 @@ public class UpgradeManager : MonoBehaviour
 
         if (PlayerMovement != null && UpgradeData.BonusStamina > 0f)
             PlayerMovement.UpgradeStamina(UpgradeData.BonusStamina);
-        RestoreSmokeBomb();
+        
 
         Debug.Log("Smoke Bomb saved: " + UpgradeData.HasSmokeBomb);
 
@@ -55,8 +55,8 @@ public class UpgradeManager : MonoBehaviour
         {
             HUD.Instance.AddSmokeBombToInventory();
             Debug.Log("Smoke Bomb restored in the new level.");
-        }*/
-    }
+        }
+    }*/
 
 
     public bool PurchaseUpgrade(int upgradeIndex)
@@ -123,14 +123,7 @@ public class UpgradeManager : MonoBehaviour
         UpgradeData.HasSmokeBomb = true;
         smokeBombObtained = true;
 
-        if (HUD.Instance != null)
-        {
-            HUD.Instance.AddSmokeBombToInventory();
-        }
-        else
-        {
-            Debug.LogWarning("WHAT THE F");
-        }
+       
     }
 
     public void UseSmokeBomb()
@@ -156,9 +149,6 @@ public class UpgradeManager : MonoBehaviour
                 guard.Blind(blindDuration);
 
         }
-
-        if (HUD.Instance != null)
-            HUD.Instance.RemoveSmokeBombFromInventory();
 
     }
 
