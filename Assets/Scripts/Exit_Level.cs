@@ -3,8 +3,9 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections;
+using Unity.Scripting.LifecycleManagement;
 
-public class Exit_Level : MonoBehaviour
+public partial class Exit_Level : MonoBehaviour
 {
 	[Header("Exit Requirements")]
 	[SerializeField] public int additionalMoneyRequired = 20;
@@ -21,6 +22,8 @@ public class Exit_Level : MonoBehaviour
 	DungeonSpawnManager spawnManager;
 
 	public static int levelHighScore = 1;
+
+	[AutoStaticsCleanup]
 	public static int currentLevel = 1;
 
 
