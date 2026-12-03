@@ -47,7 +47,7 @@ public class UpgradeManager : MonoBehaviour
 
     }
 
-    private void RestoreSmokeBomb()
+    /*private void RestoreSmokeBomb()
     {
         smokeBombObtained = UpgradeData.HasSmokeBomb;
 
@@ -55,7 +55,7 @@ public class UpgradeManager : MonoBehaviour
         {
             HUD.Instance.AddSmokeBombToInventory();
             Debug.Log("Smoke Bomb restored in the new level.");
-        }
+        }*/
     }
 
 
