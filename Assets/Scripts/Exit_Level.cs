@@ -19,8 +19,10 @@ public class Exit_Level : MonoBehaviour
 
 	DungeonCreator dungeonCreator;
 	DungeonSpawnManager spawnManager;
-	
+
 	public static int levelHighScore = 1;
+	public static int currentLevel = 1;
+
 
 	private int nextUpgradeMoney;
 	private bool upgradeMenuOpen;
@@ -32,6 +34,7 @@ public class Exit_Level : MonoBehaviour
 		nextUpgradeMoney = PlayerStats.Money + additionalMoneyRequired;
 
 		levelHighScore = 1;
+		currentLevel = 1;
 
 
 		if (objectiveText != null)
@@ -158,11 +161,19 @@ public class Exit_Level : MonoBehaviour
 		dungeonCreator.CreateDungeon();
 		spawnManager.SpawnDungeonContents();
 
-		if(levelHighScore >= 1)
+		if (levelHighScore >= 1)
 		{
-            levelHighScore++;
-        } 
-        Debug.Log("LEVEL UP");
+			levelHighScore++;
+		}
+
+		if (currentLevel >= 1)
+		{
+			currentLevel++;
+		}
+
+		HUD.Instance.ShowLevel(currentLevel);
+
+		Debug.Log("LEVEL UP");
     }
 	
 	private void OnDestroy()

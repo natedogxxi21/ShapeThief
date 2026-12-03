@@ -14,7 +14,8 @@ public partial class HUD : MonoBehaviour
 	[SerializeField] ScreenButton storeButton;
 	[SerializeField] ScreenButton runButton;
 	[SerializeField] TMP_Text moneyCounterText;
-
+	[SerializeField] private TMP_Text levelCounterText;
+	private Coroutine levelDisplayCoroutine;
 	[SerializeField] ScreenButton inventoryButton;
 	[SerializeField] Button inventoryCloseButton;
 	[SerializeField] GameObject inventoryPanel;
@@ -45,6 +46,7 @@ public partial class HUD : MonoBehaviour
 		PlayerShift.Instance.OnCollect.AddListener(OnStoreEvent);
 		PlayerStats.OnMoneyChanged.AddListener(OnMoneyChanged);
 		OnMoneyChanged(PlayerStats.Money, PlayerStats.Money);
+		levelCounterText.gameObject.SetActive(false);
 	}
 
 	void Update()
@@ -264,4 +266,26 @@ public partial class HUD : MonoBehaviour
 		smokeBombInventoryButton = null;
 		SetInventoryOpen(false);
 	}
+
+
+	//this is for the level display that shows what level the player is on!
+    public void ShowLevel(int level)
+    {
+        if (levelDisplayCoroutine != null)
+            StopCoroutine(levelDisplayCoroutine);
+
+        levelDisplayCoroutine = StartCoroutine(ShowLevelCoroutine(level));
+    }
+
+    private IEnumerator ShowLevelCoroutine(int level)
+    {
+        levelCounterText.text = "LEVEL " + level;
+        levelCounterText.gameObject.SetActive(true);
+
+        yield return new WaitForSeconds(4f);
+
+        levelCounterText.gameObject.SetActive(false);
+
+        levelDisplayCoroutine = null;
+    }
 }

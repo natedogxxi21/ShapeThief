@@ -81599,14 +81599,42 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 348460657430365466, guid: 767986d402e1d4c6fbf015e7259cfdcd, type: 3}
       propertyPath: m_fontSize
-      value: 72
+      value: 50.9
       objectReference: {fileID: 0}
     - target: {fileID: 386809882074214816, guid: 767986d402e1d4c6fbf015e7259cfdcd, type: 3}
       propertyPath: m_fontSize
-      value: 72
+      value: 52.65
       objectReference: {fileID: 0}
     - target: {fileID: 552261905853201978, guid: 767986d402e1d4c6fbf015e7259cfdcd, type: 3}
       propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 794502982419909819, guid: 767986d402e1d4c6fbf015e7259cfdcd, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.94429874
+      objectReference: {fileID: 0}
+    - target: {fileID: 794502982419909819, guid: 767986d402e1d4c6fbf015e7259cfdcd, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0.80882454
+      objectReference: {fileID: 0}
+    - target: {fileID: 794502982419909819, guid: 767986d402e1d4c6fbf015e7259cfdcd, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.056761075
+      objectReference: {fileID: 0}
+    - target: {fileID: 794502982419909819, guid: 767986d402e1d4c6fbf015e7259cfdcd, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 794502982419909819, guid: 767986d402e1d4c6fbf015e7259cfdcd, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 794502982419909819, guid: 767986d402e1d4c6fbf015e7259cfdcd, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 794502982419909819, guid: 767986d402e1d4c6fbf015e7259cfdcd, type: 3}
+      propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 948218110786499258, guid: 767986d402e1d4c6fbf015e7259cfdcd, type: 3}
@@ -81743,7 +81771,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6093312590393961592, guid: 767986d402e1d4c6fbf015e7259cfdcd, type: 3}
       propertyPath: m_fontSize
-      value: 49.65
+      value: 39.75
       objectReference: {fileID: 0}
     - target: {fileID: 6393414177414952191, guid: 767986d402e1d4c6fbf015e7259cfdcd, type: 3}
       propertyPath: m_Name
@@ -81751,7 +81779,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6426980794540341402, guid: 767986d402e1d4c6fbf015e7259cfdcd, type: 3}
       propertyPath: m_fontSize
-      value: 145
+      value: 94.85
       objectReference: {fileID: 0}
     - target: {fileID: 6669424879269237201, guid: 767986d402e1d4c6fbf015e7259cfdcd, type: 3}
       propertyPath: m_fontSize
@@ -81763,7 +81791,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8402484480559052993, guid: 767986d402e1d4c6fbf015e7259cfdcd, type: 3}
       propertyPath: m_fontSize
-      value: 72
+      value: 43.1
       objectReference: {fileID: 0}
     - target: {fileID: 8416284732914163269, guid: 767986d402e1d4c6fbf015e7259cfdcd, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -81775,7 +81803,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8968438791746746977, guid: 767986d402e1d4c6fbf015e7259cfdcd, type: 3}
       propertyPath: m_fontSize
-      value: 118.15
+      value: 90.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 8993907143519881360, guid: 767986d402e1d4c6fbf015e7259cfdcd, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8993907143519881360, guid: 767986d402e1d4c6fbf015e7259cfdcd, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8993907143519881360, guid: 767986d402e1d4c6fbf015e7259cfdcd, type: 3}
+      propertyPath: m_fontColor.r
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8993907143519881360, guid: 767986d402e1d4c6fbf015e7259cfdcd, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4278190080
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 1521463854187861080, guid: 767986d402e1d4c6fbf015e7259cfdcd, type: 3}
@@ -113363,6 +113407,7 @@ MonoBehaviour:
   minEnemiesPerRoom: 1
   maxEnemiesPerRooom: 2
   itemSpawnChance: 0.655
+  LootRequirement: 0
   minItemsPerRoom: 1
   maxItemsPerRoom: 2
   props:
