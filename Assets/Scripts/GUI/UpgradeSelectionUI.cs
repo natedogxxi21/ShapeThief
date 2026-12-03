@@ -31,6 +31,7 @@ public class UpgradeSelectionUI : MonoBehaviour
 	{
         GenerateRandomUpgrade();
         Instance = this;
+		panel.SetActive(false);
        
     }
 

@@ -47,10 +47,16 @@ public class UpgradeManager : MonoBehaviour
 
     }
 
-    private void RestoreSmokeBomb()
+    /*private void RestoreSmokeBomb()
     {
         smokeBombObtained = UpgradeData.HasSmokeBomb;
-    }
+
+        if (smokeBombObtained && HUD.Instance != null)
+        {
+            HUD.Instance.AddSmokeBombToInventory();
+            Debug.Log("Smoke Bomb restored in the new level.");
+        }
+    }*/
 
 
     public bool PurchaseUpgrade(int upgradeIndex)
