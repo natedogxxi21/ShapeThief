@@ -26,7 +26,7 @@ public partial class PlayerShift : MonoBehaviour
 						  (shiftTarget != null || Shifted) &&
 											ShiftCooldownTimer.Completed;
 	public UnityEvent OnCollect { get; private set; } = new();
-	public bool CollectAvailable => shiftTarget != null && CollectCooldownTimer.Completed;
+	public bool CollectAvailable => shiftTarget != null && CollectCooldownTimer.Completed && !HUD.Instance.InventoryFull;
 
 	[SerializeField] float shiftTransitionLength;
 	[SerializeField] float shiftDuration;

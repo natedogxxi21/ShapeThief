@@ -21,8 +21,10 @@ public partial class HUD : MonoBehaviour
 	[SerializeField] GameObject inventoryPanel;
 	[SerializeField] RectTransform inventoryPanelContents;
 	[SerializeField] GameObject inventoryPropButtonPrefab;
+	[SerializeField] GameObject inventorySlotPrefab;
 	[SerializeField] GameObject smokeBombInventoryButton;
 	readonly List<Prop> inventory = new();
+	public bool InventoryFull => inventory.Count >= PlayerStats.InventorySize;
 
 	static readonly Color activeColor = new(1, .94f, 0);
 	static readonly Color normalColor = Color.white;
@@ -47,6 +49,7 @@ public partial class HUD : MonoBehaviour
 		PlayerStats.OnMoneyChanged.AddListener(OnMoneyChanged);
 		OnMoneyChanged(PlayerStats.Money, PlayerStats.Money);
 		levelCounterText.gameObject.SetActive(false);
+		RedrawInventory();
 	}
 
 	void Update()
@@ -204,32 +207,51 @@ public partial class HUD : MonoBehaviour
 
 	public void AddToInventory(Prop prop)
 	{
-		if (!inventory.Contains(prop))
+		if (inventory.Count < 5)
 		{
-			GameObject newButton = Instantiate(inventoryPropButtonPrefab, inventoryPanelContents);
-			newButton.name = prop.propName + "Button";
-			newButton.GetComponent<Button>().onClick.AddListener(() => { ShiftToInventoryProp(prop); });
-			newButton.transform.GetChild(0).GetComponent<TMP_Text>().text = prop.propName;
 			inventory.Add(prop);
+			RedrawInventory();
 		}
+		else { Debug.LogWarning("Not enough space to add " + prop.name + " to inventory!"); }
 	}
 
 	public void RemoveFromInventory(Prop prop)
 	{
 		if (inventory.Contains(prop))
 		{
-			int index = inventory.IndexOf(prop);
-			Destroy(inventoryPanelContents.GetChild(index).gameObject);
 			inventory.Remove(prop);
+			RedrawInventory();
 		}
+	}
+
+	void RedrawInventory()
+	{
+		foreach (Transform child in inventoryPanelContents.GetComponentInChildren<Transform>())
+		{
+			Destroy(child.gameObject);
+		}
+
+		int count = 0;
+		foreach (Prop prop in inventory)
+		{
+			GameObject newButton = Instantiate(inventoryPropButtonPrefab, inventoryPanelContents);
+			newButton.name = prop.propName + "Button";
+			newButton.GetComponent<Button>().onClick.AddListener(() => { ShiftToInventoryProp(prop); });
+			newButton.transform.GetChild(0).GetComponent<Image>().sprite = prop.icon;
+			newButton.transform.GetChild(1).GetComponent<TMP_Text>().text = prop.propName;
+			count++;
+		}
+
+		for (int i = 0; i < PlayerStats.InventorySize - count; i++)
+		{ Instantiate(inventorySlotPrefab, inventoryPanelContents); }
 	}
 
 	void ShiftToInventoryProp(Prop prop)
 	{
 		if (PlayerShift.Instance.ShiftInventory(prop))
 		{
-			RemoveFromInventory(prop);
 			SetInventoryOpen(false);
+			RemoveFromInventory(prop);
 			TutorialFlow.usedInventory = true;
 		}
 	}

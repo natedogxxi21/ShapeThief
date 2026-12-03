@@ -16,6 +16,7 @@ MonoBehaviour:
   mesh: {fileID: 3859192021068367919, guid: d100011f869a1884c8b5b1f299e8f8a1, type: 3}
   material: {fileID: 2100000, guid: dfc08c90188302847afb04f628582097, type: 2}
   scale: {x: 6, y: 6, z: 6}
+  icon: {fileID: 21300000, guid: a85c71f3358f04e5ba0e4eeffbe04517, type: 3}
   collisionSounds:
   - {fileID: 8300000, guid: ce6d48066b23043fa98ed8b30c3cef96, type: 3}
   - {fileID: 8300000, guid: a47afddc8fd27478898314a809e108e3, type: 3}

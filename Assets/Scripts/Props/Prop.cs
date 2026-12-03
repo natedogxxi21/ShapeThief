@@ -7,6 +7,7 @@ public class Prop : ScriptableObject
 	public Mesh mesh;
 	public Material material;
 	public Vector3 scale;
+	public Sprite icon;
 
 	public AudioClip[] collisionSounds;
 }
