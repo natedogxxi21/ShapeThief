@@ -82856,8 +82856,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DungeonCreator
   spawnManager: {fileID: 2140643980}
   guardNavMesh: {fileID: 596467190}
-  dungeonwidth: 80
-  dungeonLength: 80
+  dungeonwidth: 40
+  dungeonLength: 40
   roomWidthMin: 15
   roomLengthMin: 15
   maxIterations: 20
