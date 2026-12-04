@@ -51,14 +51,24 @@ public class GuardHUD : MonoBehaviour
 
 	void UpdateIndicator()
 	{
-		ChaseIcon.gameObject.SetActive(behaviour.State == GuardState.Chase);
-		SuspicionBar.gameObject.SetActive(behaviour.State != GuardState.Chase && TotalSuspicion > 0.1f);
+		bool chaseIcon = behaviour.State == GuardState.Chase || behaviour.finalChase != null;
+		ChaseIcon.gameObject.SetActive(chaseIcon);
+		SuspicionBar.gameObject.SetActive(!chaseIcon && TotalSuspicion > 0.1f);
 
 		PlayerDistance = Vector3.Distance(target.position, PlayerTouchMovement.Instance.transform.position);
 		float distanceFactor = Mathf.Min(1f, curve / ((PlayerDistance - decayStart) + curve));
 		indicator.localScale = Vector3.one * Mathf.Pow(distanceFactor, 2);
 
-		if (behaviour.State == GuardState.Chase)
+		print("hello?)");
+
+		if (behaviour.finalChase != null)
+		{
+			Image icon = ChaseIcon.GetComponent<Image>();
+			icon.fillAmount = 1;
+			icon.color = Color.yellow;
+			icon.transform.localScale = Vector3.one * 1.5f;
+		}
+		else if (behaviour.State == GuardState.Chase)
 		{
 			Image icon = ChaseIcon.GetComponent<Image>();
 			float p = behaviour.chaseInvestigateTimer.Remaining / behaviour.chaseInvestigateTimer.Duration;

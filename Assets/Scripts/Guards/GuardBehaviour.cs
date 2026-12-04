@@ -44,6 +44,7 @@ public class GuardBehaviour : MonoBehaviour
 
 	bool chaseInvestigating = false;
 	public Timer chaseInvestigateTimer;
+	public Transform finalChase = null;
 
 	void Start() => StartCoroutine(WaitToLoadCoroutine());
 
@@ -87,6 +88,12 @@ public class GuardBehaviour : MonoBehaviour
 
 	void TickState()
 	{
+		if (finalChase != null)
+		{
+			controller.RunTo(finalChase);
+			return;	
+		}
+
 		stateTickTimer = stateTickDurations[(int)State];
 		switch (State)
 		{
@@ -130,12 +137,11 @@ public class GuardBehaviour : MonoBehaviour
 				break;
 
 			case GuardState.Chase:
+
 				if (controller.Traveling) { chaseInvestigateTimer.Pause(); }
 
 				if (seenPlayer != null)
-				{
-					investigatePoint = seenPlayer.transform.position;
-				}
+				{ investigatePoint = seenPlayer.transform.position; }
 
 				controller.RunTo(investigatePoint);
 
@@ -220,15 +226,19 @@ public class GuardBehaviour : MonoBehaviour
 		seenPlayer = player;
 		chaseInvestigating = false;
 		chaseInvestigateTimer = 3;
+		chaseInvestigateTimer.Pause();
 		investigatePoint = seenPlayer.transform.position;
 		SetState(GuardState.Chase);
 	}
 	public void Chase(Vector3 position)
 	{
-		chaseInvestigating = false;
-		chaseInvestigateTimer = 3;
-		investigatePoint = position;
-		SetState(GuardState.Chase);
+		if (!finalChase)
+		{
+			chaseInvestigating = false;
+			chaseInvestigateTimer = 3;
+			investigatePoint = position;
+			SetState(GuardState.Chase);
+		}
 	}
 	public void Return()
 	{
@@ -238,6 +248,12 @@ public class GuardBehaviour : MonoBehaviour
 
 	void SetState(GuardState newState)
 	{
+		if (finalChase)
+		{
+			State = GuardState.Chase;
+			return;
+		}
+
 		State = newState;
 		stateTickTimer = stateTickDurations[(int)newState];
 		controller.StoppingDistance = newState == GuardState.Investigate ? 5f : 0f;

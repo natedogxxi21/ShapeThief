@@ -74,8 +74,8 @@ public class CountdownTimer : MonoBehaviour
     {
         foreach (GuardBehaviour guard in guards)
         {
-            guard.Chase(PlayerShift.Instance.gameObject);
-            Debug.Log("Booty");
+			guard.finalChase = PlayerShift.Instance.transform;
+            // Debug.Log("Booty");
         }
             
     }
