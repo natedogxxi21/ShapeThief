@@ -12,6 +12,7 @@ public partial class Exit_Level : MonoBehaviour
 	[SerializeField] private GameObject seeBehindPad;
 	[SerializeField] private bool isTutorial;
 
+
 	[Header("Upgrade Menu")]
 	UpgradeSelectionUI UpgradeMenu => UpgradeSelectionUI.Instance;
 
@@ -175,6 +176,8 @@ public partial class Exit_Level : MonoBehaviour
 			currentLevel++;
 		}
 		HUD.Instance.ShowLevel(currentLevel);
+
+		FindAnyObjectByType<CountdownTimer>().ResetTimer();
 
 		Debug.Log("LEVEL UP");
     }

@@ -1,10 +1,14 @@
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
-public static class UpgradeData
+public static partial class UpgradeData
 {
 
     public static bool HasSmokeBomb = false;
+
+    [AutoStaticsCleanup]
     public static float BonusTime = 0f;
+
     public static float BonusStamina = 0f;
 
 

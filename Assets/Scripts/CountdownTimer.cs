@@ -5,7 +5,8 @@ using UnityEngine.SceneManagement;
 public class CountdownTimer : MonoBehaviour
 {
     [Header("Timer Settings")]
-    public float timeRemaining = 60f;
+    public float defaultTime = 60f;
+    private float timeRemaining;
     public bool timerIsRunning = false;
 
     public float shakeStrength = 5f;
@@ -16,11 +17,14 @@ public class CountdownTimer : MonoBehaviour
     public GameObject GameOverPanel;
 
     private GuardBehaviour[] guards;
+
     private void Start()
     {
         guards = FindObjectsByType<GuardBehaviour>();
-        
 
+       
+
+        timeRemaining = defaultTime + UpgradeData.BonusTime;
         timerIsRunning = true;
         DisplayTime(timeRemaining);
     }
@@ -44,6 +48,8 @@ public class CountdownTimer : MonoBehaviour
                 AlertAllGuards();
             }
         }
+
+        
     }
     void DisplayTime(float timeToDisplay)
     {
@@ -86,6 +92,11 @@ public class CountdownTimer : MonoBehaviour
         Time.timeScale = 0f;
     }
    */
+   public void ResetTimer()
+    {
+        defaultTime = 60f + ((Exit_Level.currentLevel - 1) / 5) * 30f;
+        timeRemaining = defaultTime + UpgradeData.BonusTime;
+    }
 
     public void RestartGame()
     {
