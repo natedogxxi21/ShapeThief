@@ -81693,6 +81693,10 @@ PrefabInstance:
       propertyPath: SmokeBomb
       value: 
       objectReference: {fileID: 2135788766}
+    - target: {fileID: 5059039569965452391, guid: 767986d402e1d4c6fbf015e7259cfdcd, type: 3}
+      propertyPath: purchaseSuccessClip
+      value: 
+      objectReference: {fileID: 8300000, guid: ade06ca7e5862fe4f94c51046e6253a2, type: 3}
     - target: {fileID: 5386482307410292253, guid: 767986d402e1d4c6fbf015e7259cfdcd, type: 3}
       propertyPath: m_fontSize
       value: 41.85

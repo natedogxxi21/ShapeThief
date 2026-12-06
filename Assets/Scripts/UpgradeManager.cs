@@ -4,6 +4,8 @@ public class UpgradeManager : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private CountdownTimer countdownTimer;
+    [SerializeField] private AudioClip purchaseSuccessClip;
+
     PlayerTouchMovement PlayerMovement => PlayerTouchMovement.Instance;
 
     [Header("Time Upgrade")]
@@ -55,33 +57,39 @@ public class UpgradeManager : MonoBehaviour
 
     public bool PurchaseUpgrade(int upgradeIndex)
     {
+        bool purchaseSuccessful = false;
+
         switch (upgradeIndex)
         {
             case 0:
-                return BuyExtraTime();
-
+                purchaseSuccessful = BuyExtraTime();
+                break;
             case 1:
-                if (UpgradeData.HasSmokeBomb)
-                    return false;
-
-                if (PlayerStats.Money < SmokeBombCost)
+                if (UpgradeData.HasSmokeBomb) purchaseSuccessful = false;
+                else if (PlayerStats.Money < SmokeBombCost)
                 {
                     Debug.Log("You are Broke");
-                    return false;
+                    purchaseSuccessful = false;
                 }
-
-                PlayerStats.ChangeMoney(-SmokeBombCost);
-                ObtainSmokeBomb();
-                return true;
-
-
+                else
+                {
+                    PlayerStats.ChangeMoney(-SmokeBombCost);
+                    ObtainSmokeBomb();
+                    purchaseSuccessful = true;
+                }
+                break;
             case 2:
-                return BuyStaminaUpgrade();
-
-            default:
-                Debug.LogWarning("Upgrade is broken");
-                return false;
+                purchaseSuccessful = BuyStaminaUpgrade();
+                break;
         }
+
+        if (purchaseSuccessful && purchaseSuccessClip != null)
+        {
+            Vector3 soundPos = Camera.main != null ? Camera.main.transform.position : transform.position;
+            SFXManager.PlayClip(purchaseSuccessClip, 1f, soundPos, 0f);
+        }
+
+        return purchaseSuccessful;
     }
     /* private void OnCollisionEnter(Collision collision)
      {
