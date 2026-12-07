@@ -87,9 +87,13 @@ public class DungeonSpawnManager : MonoBehaviour
     public void Initialize(List<RoomGrid> grids)
     {
         roomGrids = grids;
+        LootRequirement = 0;
         //Since additionalMoneyRequired is not actually called at start, we have to call it here once it spawns in the scene, since it currently sits at a value of 0 at the start of loading.
         exitLevel = GameObject.FindGameObjectWithTag("ExitLevel").GetComponent<Exit_Level>();
         additionalMoneyRequired = exitLevel.additionalMoneyRequired;
+
+        Debug.Log("New Level Loot Requirement: " + LootRequirement);
+        Debug.Log("New Level Required Money: " + additionalMoneyRequired);
 
         SpawnDungeonContents();
     }
@@ -109,6 +113,10 @@ public class DungeonSpawnManager : MonoBehaviour
 
         foreach (RoomGrid roomGrid in roomGrids)
         {
+            //since Spawnmanager is trying to read grids in the starting room if i check the starting room with an if statement 
+            if (roomGrid.Room.isStartingRoom)
+                continue;
+
             SpawnEnemies(roomGrid);
             SpawnItems(roomGrid);
             SpawnObjects(roomGrid);
@@ -189,7 +197,7 @@ public class DungeonSpawnManager : MonoBehaviour
             //Making another check before each individual spawn to see if LootRequirement is met. If it is, no more loot will spawn.
             if (LootRequirement > additionalMoneyRequired)
             {
-                Debug.Log("LootRequirement is met, no more loot will be spawned.");
+                Debug.Log("LootRequirement is met, no more loot will be spawned. 2");
                 return;
             }
             
@@ -210,6 +218,7 @@ public class DungeonSpawnManager : MonoBehaviour
             
             // Add value of 20 to LootRequirement to match value of loot spawned.
             LootRequirement += 20;
+            Debug.Log(" Loot Requirement: " + LootRequirement);
 
             cell.IsOccupied = true;
         }

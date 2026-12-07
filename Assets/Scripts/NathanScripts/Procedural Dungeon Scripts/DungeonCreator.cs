@@ -199,7 +199,9 @@ private List<RoomGrid> roomGrids = new List<RoomGrid>();
             }
             else
             {
-               return;
+               Debug.LogWarning(
+                "Player Transform or PlayerSpawnPoint is missing. Skipping player repositioning."
+                );
             }
         }
 
@@ -224,7 +226,16 @@ private List<RoomGrid> roomGrids = new List<RoomGrid>();
             guardNavMesh.Build();
         }
 
+    Debug.Log($"Total room grids: {roomGrids.Count}");
 
+    foreach (RoomGrid grid in roomGrids)
+{
+    Debug.Log(
+        $"Room: {grid.Room.BottomLeftAreaCorner}, " +
+        $"Starting: {grid.Room.isStartingRoom}, " +
+        $"Spawn cells: {grid.Cells.Count}"
+    );
+}
     if (spawnManager != null)
         {
             spawnManager.Initialize(roomGrids);

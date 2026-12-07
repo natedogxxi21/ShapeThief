@@ -14,11 +14,24 @@ public class RoomGrid
         Room = room;
         Cells = new List<SpawnCell>();
 
+        Debug.Log(
+        $"Creating RoomGrid. Starting Room: {room.isStartingRoom}"
+    );
+
+        if (room.isStartingRoom)
+        {
+            Debug.Log("Skipping starting room grid.");
+            return;
+        }
+
         GenerateCells();
+        Debug.Log($"RoomGrid generated {Cells.Count} cells.");
+
     }
 
     private void GenerateCells()
     {
+
         for (int x = Room.BottomLeftAreaCorner.x +1;
         x < Room.TopRightAreaCorner.x - 1;
         x++)
@@ -78,7 +91,6 @@ public class RoomGrid
     public bool CanFitFootprint(SpawnCell startingCell, Vector2Int footprint)
     {
         List<SpawnCell> footprintCells = GetCellsForFootprint(startingCell,footprint);
-            GetCellsForFootprint(startingCell, footprint);
 
         if (footprintCells == null)
             return false;

@@ -163,7 +163,6 @@ public partial class Exit_Level : MonoBehaviour
 	public void RebuildDungeon()
 	{
 		dungeonCreator.CreateDungeon();
-		spawnManager.SpawnDungeonContents();
 
 		if (levelHighScore >= 1)
 		{
