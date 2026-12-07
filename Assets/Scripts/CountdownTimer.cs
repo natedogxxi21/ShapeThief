@@ -32,6 +32,10 @@ public class CountdownTimer : MonoBehaviour
     private void Update()
     {
         LowTime();
+        if (timeRemaining >= 30f)
+        {
+            timerText.color = Color.white;
+        }
         if (timerIsRunning)
         {
             if (timeRemaining > 0)
