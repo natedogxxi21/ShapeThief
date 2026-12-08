@@ -6,7 +6,7 @@ public class CountdownTimer : MonoBehaviour
 {
     [Header("Timer Settings")]
     public float defaultTime = 60f;
-    private float timeRemaining;
+    [SerializeField] float timeRemaining;
     public bool timerIsRunning = false;
 
     public float shakeStrength = 5f;
@@ -16,14 +16,8 @@ public class CountdownTimer : MonoBehaviour
     public TextMeshProUGUI timerText;
     public GameObject GameOverPanel;
 
-    private GuardBehaviour[] guards;
-
     private void Start()
     {
-        guards = FindObjectsByType<GuardBehaviour>();
-
-       
-
         timeRemaining = defaultTime + UpgradeData.BonusTime;
         timerIsRunning = true;
         DisplayTime(timeRemaining);
@@ -82,7 +76,7 @@ public class CountdownTimer : MonoBehaviour
 
     void AlertAllGuards()
     {
-        foreach (GuardBehaviour guard in guards)
+        foreach (GuardBehaviour guard in GuardNavMesh.Instance.RegisteredGuards)
         {
 			guard.finalChase = PlayerShift.Instance.transform;
             // Debug.Log("Booty");

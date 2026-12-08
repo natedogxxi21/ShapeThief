@@ -857,9 +857,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeManager
   countdownTimer: {fileID: 0}
+  purchaseSuccessClip: {fileID: 8300000, guid: ade06ca7e5862fe4f94c51046e6253a2, type: 3}
   timeUpgradeCost: 20
-  extraTime: 5000
-  SmokeBomb: {fileID: 6623263323510850359, guid: bfadb8e72fb33aa4ea347f9fe7fa7eff, type: 3}
+  extraTime: 25
+  SmokeBomb: {fileID: 0}
   blindDuration: 4
   SmokeBombCost: 20
   staminaUpgradeCost: 20
