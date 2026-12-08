@@ -78,7 +78,9 @@ public partial class HUD : MonoBehaviour
 
 		runButton.label.text = PlayerTouchMovement.Instance.Running ? "Running" : "Walking";
 		runButton.image.fillAmount = PlayerTouchMovement.Instance.StaminaPercent;
-	}
+
+        moneyCounterText.text = $"${PlayerStats.Money} / ${Exit_Level.nextUpgradeMoney}";
+    }
 
 	public void FlashShiftButton()
 	{
