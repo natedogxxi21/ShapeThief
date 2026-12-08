@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: TripleDesk
   m_EditorClassIdentifier: Assembly-CSharp::Prop
   propName: TripleDesk
-  mesh: {fileID: 7433842054911871738, guid: d100011f869a1884c8b5b1f299e8f8a1, type: 3}
+  mesh: {fileID: 7433842054911871738, guid: 99a9c8895c5265d48b8af0e24d1eed3d, type: 3}
   material: {fileID: 2100000, guid: dfc08c90188302847afb04f628582097, type: 2}
-  scale: {x: 1, y: 1, z: 1}
+  scale: {x: 1.7, y: 1.7, z: 1.7}
   icon: {fileID: 21300000, guid: 67f15c661c64a4e5db36907faaf24faa, type: 3}
   collisionSounds:
   - {fileID: 8300000, guid: 610009e5765ed4a27966483c0be96d96, type: 3}
