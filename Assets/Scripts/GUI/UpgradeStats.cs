@@ -1,7 +1,6 @@
 using Unity.Scripting.LifecycleManagement;
-using UnityEngine;
 
-public static partial class UpgradeData
+public static partial class UpgradeStats
 {
 
     public static bool HasSmokeBomb = false;

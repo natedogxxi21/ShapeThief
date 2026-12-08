@@ -18,7 +18,7 @@ public class CountdownTimer : MonoBehaviour
 
     private void Start()
     {
-        timeRemaining = defaultTime + UpgradeData.BonusTime;
+        timeRemaining = defaultTime + UpgradeStats.BonusTime;
         timerIsRunning = true;
         DisplayTime(timeRemaining);
     }
@@ -93,7 +93,7 @@ public class CountdownTimer : MonoBehaviour
    public void ResetTimer()
     {
         defaultTime = 60f + ((Exit_Level.currentLevel - 1) / 5) * 30f;
-        timeRemaining = defaultTime + UpgradeData.BonusTime;
+        timeRemaining = defaultTime + UpgradeStats.BonusTime;
     }
 
     public void RestartGame()

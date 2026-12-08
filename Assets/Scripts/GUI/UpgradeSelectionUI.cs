@@ -48,7 +48,17 @@ public class UpgradeSelectionUI : MonoBehaviour
 		if (upgrades.Length == 0 || cards.Length == 0)
 			return;
 
-		UpgradeData chosen = upgrades[UnityEngine.Random.Range(0, upgrades.Length)];
+		UpgradeData chosen;
+		if (UpgradeStats.HasSmokeBomb)
+		{
+			int num = UnityEngine.Random.Range(1, upgrades.Length);
+			if (num == 1) { num = 0; }
+			chosen = upgrades[num];
+		}
+		else
+		{
+			chosen = upgrades[UnityEngine.Random.Range(0, upgrades.Length)];
+		}
 
 		for (int i = 0; i < cards.Length; i++)
 		{

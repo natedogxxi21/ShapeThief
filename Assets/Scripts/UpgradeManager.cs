@@ -38,20 +38,20 @@ public class UpgradeManager : MonoBehaviour
 
         }
 
-        if (countdownTimer != null && UpgradeData.BonusTime > 0f)
-            countdownTimer.AddTime(UpgradeData.BonusTime);
+        if (countdownTimer != null && UpgradeStats.BonusTime > 0f)
+            countdownTimer.AddTime(UpgradeStats.BonusTime);
 
-        if (PlayerMovement != null && UpgradeData.BonusStamina > 0f)
-            PlayerMovement.UpgradeStamina(UpgradeData.BonusStamina);
+        if (PlayerMovement != null && UpgradeStats.BonusStamina > 0f)
+            PlayerMovement.UpgradeStamina(UpgradeStats.BonusStamina);
         
 
-        Debug.Log("Smoke Bomb saved: " + UpgradeData.HasSmokeBomb);
+        Debug.Log("Smoke Bomb saved: " + UpgradeStats.HasSmokeBomb);
 
     }
 
     private void RestoreSmokeBomb()
     {
-        smokeBombObtained = UpgradeData.HasSmokeBomb;
+        smokeBombObtained = UpgradeStats.HasSmokeBomb;
     }
 
 
@@ -67,7 +67,7 @@ public class UpgradeManager : MonoBehaviour
 				break;
 
 			case 1: // Smoke bomb
-				if (UpgradeData.HasSmokeBomb) purchaseSuccessful = false;
+				if (UpgradeStats.HasSmokeBomb) purchaseSuccessful = false;
 				else if (PlayerStats.Money < SmokeBombCost)
 				{
 					Debug.Log("You are Broke");
@@ -142,7 +142,7 @@ public class UpgradeManager : MonoBehaviour
         }
 
         PlayerStats.ChangeMoney(-timeUpgradeCost);
-        UpgradeData.BonusTime += extraTime;
+        UpgradeStats.BonusTime += extraTime;
         countdownTimer.AddTime(extraTime);
 
         Debug.Log("Time upgrade purchased!");
@@ -151,10 +151,10 @@ public class UpgradeManager : MonoBehaviour
 
     public void ObtainSmokeBomb()
     {
-        if (UpgradeData.HasSmokeBomb)
+        if (UpgradeStats.HasSmokeBomb)
             return;
 
-        UpgradeData.HasSmokeBomb = true;
+        UpgradeStats.HasSmokeBomb = true;
         smokeBombObtained = true;
 		HUD.Instance.smokeButton.button.interactable = true;
        
@@ -163,14 +163,14 @@ public class UpgradeManager : MonoBehaviour
     public void UseSmokeBomb()
     {
         guards = FindObjectsByType<GuardVision>(FindObjectsInactive.Exclude);
-        if (!UpgradeData.HasSmokeBomb)
+        if (!UpgradeStats.HasSmokeBomb)
             return;
 
         if (SmokeBomb == null || Player == null)
         {
             return;
         }
-        UpgradeData.HasSmokeBomb = false;
+        UpgradeStats.HasSmokeBomb = false;
 		smokeBombObtained = false;
 		HUD.Instance.smokeButton.button.interactable = false;
 
@@ -200,7 +200,7 @@ public class UpgradeManager : MonoBehaviour
             return false;
         }
         PlayerStats.ChangeMoney(-staminaUpgradeCost);
-        UpgradeData.BonusStamina += extraStamina;
+        UpgradeStats.BonusStamina += extraStamina;
         PlayerMovement.UpgradeStamina(extraStamina);
         Debug.Log("Stamina upgraded");
         return true;
