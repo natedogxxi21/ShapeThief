@@ -8,10 +8,15 @@ public partial class PlayerStats : MonoBehaviour
 	[AutoStaticsCleanup]
 	public static int Money { get; private set; }
 	[AutoStaticsCleanup]
-	public static int InventorySize { get; private set; } = BaseInventorySize;
+	static int inventorySize = BaseInventorySize;
+	public static int InventorySize { get => inventorySize; set
+		{
+			inventorySize = value;
+			HUD.Instance.RedrawInventory();
+		} }
 	const int BaseInventorySize = 5;
 	[AutoStaticsCleanup]
-	public static float GuardDetectRadius { get; private set; } = BaseGuardDetectRadius;
+	public static float GuardDetectRadius { get; set; } = BaseGuardDetectRadius;
 	const int BaseGuardDetectRadius = 10;
 	[AutoStaticsCleanup]
 	public static bool EyesOnPrizeUpgrade = false;

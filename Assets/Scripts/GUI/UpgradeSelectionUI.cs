@@ -1,8 +1,6 @@
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
-using static UnityEngine.Rendering.DebugUI;
 
 public class UpgradeSelectionUI : MonoBehaviour
 {

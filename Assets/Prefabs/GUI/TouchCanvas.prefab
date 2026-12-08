@@ -2266,6 +2266,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CountdownTimer
   defaultTime: 60
+  timeRemaining: 0
   timerIsRunning: 0
   shakeStrength: 5
   timerText: {fileID: 6426980794540341402}
@@ -2362,7 +2363,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 65.3
+  m_fontSize: 72
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -2501,7 +2502,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 140.7
+  m_fontSize: 145
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -2638,7 +2639,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 67.25
+  m_fontSize: 72
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -3601,94 +3602,6 @@ PrefabInstance:
       propertyPath: countdownTimer
       value: 
       objectReference: {fileID: 3836853327721848896}
-    - target: {fileID: 1105122192372573139, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_PresetInfoIsWorld
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1795773787399736880, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 1028225156527940927}
-    - target: {fileID: 2043509877986561914, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_text
-      value: 'Cost:'
-      objectReference: {fileID: 0}
-    - target: {fileID: 2043509877986561914, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_fontSize
-      value: 72.3
-      objectReference: {fileID: 0}
-    - target: {fileID: 2043509877986561914, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_fontColor.b
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2043509877986561914, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_fontColor.g
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2043509877986561914, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_fontColor.r
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2043509877986561914, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_fontSizeBase
-      value: 72.3
-      objectReference: {fileID: 0}
-    - target: {fileID: 2043509877986561914, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_fontColor32.rgba
-      value: 4278190080
-      objectReference: {fileID: 0}
-    - target: {fileID: 2043509877986561914, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_VerticalAlignment
-      value: 512
-      objectReference: {fileID: 0}
-    - target: {fileID: 2043509877986561914, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_HorizontalAlignment
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 2300664055017546434, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 2553941793325134900, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: costText
-      value: 
-      objectReference: {fileID: 6553990947701655727}
-    - target: {fileID: 2553941793325134900, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: titleText
-      value: 
-      objectReference: {fileID: 100904664028971480}
-    - target: {fileID: 2643010516707720580, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0.874
-      objectReference: {fileID: 0}
-    - target: {fileID: 2643010516707720580, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0.6794212
-      objectReference: {fileID: 0}
-    - target: {fileID: 2643010516707720580, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_AnchorMin.x
-      value: 0.10411574
-      objectReference: {fileID: 0}
-    - target: {fileID: 2643010516707720580, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0.41855294
-      objectReference: {fileID: 0}
-    - target: {fileID: 2643010516707720580, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2643010516707720580, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2643010516707720580, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2643010516707720580, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 3158161092201532450, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -3720,18 +3633,6 @@ PrefabInstance:
     - target: {fileID: 3158161092201532450, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
       propertyPath: m_SizeDelta.y
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3158161092201532450, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3158161092201532450, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3158161092201532450, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3158161092201532450, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3781,218 +3682,20 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3598618825195813214, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0.874
-      objectReference: {fileID: 0}
-    - target: {fileID: 3598618825195813214, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0.92142123
-      objectReference: {fileID: 0}
-    - target: {fileID: 3598618825195813214, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_AnchorMin.x
-      value: 0.03672697
-      objectReference: {fileID: 0}
-    - target: {fileID: 3598618825195813214, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0.6794212
-      objectReference: {fileID: 0}
-    - target: {fileID: 3598618825195813214, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3598618825195813214, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: -0.0000076293945
-      objectReference: {fileID: 0}
-    - target: {fileID: 3598618825195813214, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3598618825195813214, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4791142249449652943, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_text
-      value: Description
-      objectReference: {fileID: 0}
-    - target: {fileID: 4791142249449652943, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_fontSize
-      value: 72
-      objectReference: {fileID: 0}
-    - target: {fileID: 5174083068648392205, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_fontSize
-      value: 72
-      objectReference: {fileID: 0}
-    - target: {fileID: 5174083068648392205, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_fontSizeBase
-      value: 50
-      objectReference: {fileID: 0}
-    - target: {fileID: 5174083068648392205, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_enableAutoSizing
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5174083068648392205, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_VerticalAlignment
-      value: 512
-      objectReference: {fileID: 0}
-    - target: {fileID: 5174083068648392205, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_HorizontalAlignment
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 5447118848024573004, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 5536091296285609059, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
       propertyPath: m_Name
       value: Upgrade_Panel 1
       objectReference: {fileID: 0}
-    - target: {fileID: 5536091296285609059, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6198021323069549828, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6198021323069549828, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7887833973947785718, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_fontSize
-      value: 60
-      objectReference: {fileID: 0}
-    - target: {fileID: 7887833973947785718, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_fontSizeBase
-      value: 60
-      objectReference: {fileID: 0}
-    - target: {fileID: 8398959127169885776, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 1028225156527940927}
-    - target: {fileID: 8398959127169885776, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: RerollUpgrade
-      objectReference: {fileID: 0}
-    - target: {fileID: 8398959127169885776, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: UpgradeSelectionUI, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 8398959127169885776, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 7796565741285319445, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-    - {fileID: 6031769274705564557, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 5536091296285609059, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-      insertIndex: 2
-      addedObject: {fileID: 1028225156527940927}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
---- !u!114 &100904664028971480 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5174083068648392205, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-  m_PrefabInstance: {fileID: 5091448446511351765}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
---- !u!1 &755567697038298038 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5536091296285609059, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-  m_PrefabInstance: {fileID: 5091448446511351765}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1028225156527940927
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 755567697038298038}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4bdfe23ef159c4644b729b415490bf6a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UpgradeSelectionUI
-  upgradeManager: {fileID: 5059039569965452391}
-  panel: {fileID: 950392397451293593}
-  cards:
-  - {fileID: 7338925541106201569}
-  RerollText: {fileID: 8305568567168697497}
-  upgrades:
-  - title: Extra Time
-    description: "Adds more time \t"
-    index: 0
-  - title: Smoke Bomb
-    description: Adds a smoke bomb to your inventory that can be dropped to get away
-      from a guard
-    index: 1
-  - title: Extra Stamina
-    description: Adds more stamina so you can run longer
-    index: 2
---- !u!1 &950392397451293593 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5447118848024573004, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-  m_PrefabInstance: {fileID: 5091448446511351765}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &5059039569965452391 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 44232037299227570, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-  m_PrefabInstance: {fileID: 5091448446511351765}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 755567697038298038}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3abdd6cdae146ea4296df43e2e6d3ac6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UpgradeManager
---- !u!114 &6553990947701655727 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2043509877986561914, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-  m_PrefabInstance: {fileID: 5091448446511351765}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
---- !u!114 &7338925541106201569 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2553941793325134900, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-  m_PrefabInstance: {fileID: 5091448446511351765}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 81511caaf9f13a14bb9d35408b488ad7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UpgradeCardUI
 --- !u!224 &7889320994742455287 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3158161092201532450, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
   m_PrefabInstance: {fileID: 5091448446511351765}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &8305568567168697497 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3885265046472459084, guid: 5ea8f15447907724dab1af454cef43b2, type: 3}
-  m_PrefabInstance: {fileID: 5091448446511351765}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1001 &7473500764295182356
 PrefabInstance:
   m_ObjectHideFlags: 0

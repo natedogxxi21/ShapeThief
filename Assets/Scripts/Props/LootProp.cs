@@ -1,13 +1,32 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class LootProp : MonoBehaviour
 {
-	[SerializeField] public int lootValue;
-
+	public int lootValue;
 
 	[SerializeField] protected AudioClip collectClip;
 	[SerializeField] protected AudioClip collisionClip;
+	[SerializeField] GameObject seeThroughGO;
 	protected bool collected;
+
+	public static List<LootProp> allGems = new();
+
+	void OnEnable() => allGems.Add(this);
+
+	void OnDisable()
+	{
+		if (allGems.Contains(this))
+		{ allGems.Remove(this); }
+	}
+
+	void OnDestroy()
+	{
+		if (allGems.Contains(this))
+		{ allGems.Remove(this); }
+	}
+
+	public void SetSeeThrough(bool visible) => seeThroughGO.SetActive(visible);
 
 	protected virtual void OnCollisionEnter(Collision collision)
 	{

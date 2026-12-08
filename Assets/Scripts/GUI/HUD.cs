@@ -199,7 +199,7 @@ public partial class HUD : MonoBehaviour
 	{
 		inventoryOpen = open;
 		inventoryPanel.SetActive(open);
-		if (open) { TutorialFlow.openedInventory = true; }
+		if (open) { TutorialFlow.openedInventory = true; RedrawInventory(); }
 		else { TutorialFlow.openedInventory = false; }
 	}
 
@@ -229,7 +229,7 @@ public partial class HUD : MonoBehaviour
 		}
 	}
 
-	void RedrawInventory()
+	public void RedrawInventory()
 	{
 		foreach (Transform child in inventoryPanelContents.GetComponentInChildren<Transform>())
 		{

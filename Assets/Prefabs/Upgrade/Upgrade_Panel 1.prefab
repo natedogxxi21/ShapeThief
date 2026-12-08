@@ -306,10 +306,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 6894299659495893350}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.40750003, y: 0.5195834}
-  m_AnchorMax: {x: 0.56750005, y: 0.74680555}
-  m_AnchoredPosition: {x: -1.0249863, y: 15.5242}
-  m_SizeDelta: {x: 102.71999, y: 25.201408}
+  m_AnchorMin: {x: 0.03672697, y: 0.6794212}
+  m_AnchorMax: {x: 0.874, y: 0.92142123}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: -0.0000076293945}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5256690681835935019
 CanvasRenderer:
@@ -368,15 +368,15 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 13.1
-  m_fontSizeBase: 13.1
+  m_fontSize: 72
+  m_fontSizeBase: 50
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -505,7 +505,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 50.9
+  m_fontSize: 72
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -657,10 +657,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 6894299659495893350}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 18.16504, y: 3.494995}
-  m_SizeDelta: {x: 200, y: 50}
+  m_AnchorMin: {x: 0.10411574, y: 0.41855294}
+  m_AnchorMax: {x: 0.874, y: 0.6794212}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &475214020804862472
 CanvasRenderer:
@@ -690,7 +690,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: New Text
+  m_text: 'Cost:'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -699,8 +699,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4278190080
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -717,15 +717,15 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 72.3
+  m_fontSizeBase: 72.3
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -777,7 +777,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &6640481144384764116
 RectTransform:
   m_ObjectHideFlags: 0
@@ -812,11 +812,11 @@ GameObject:
   m_Component:
   - component: {fileID: 3158161092201532450}
   - component: {fileID: 44232037299227570}
+  - component: {fileID: 7714256195726237891}
   - component: {fileID: 3581931430636129961}
   - component: {fileID: 1105122192372573139}
   - component: {fileID: 4679612816941070177}
   - component: {fileID: 449522910095206299}
-  - component: {fileID: 6031769274705564557}
   m_Layer: 5
   m_Name: Upgrade_Panel 1
   m_TagString: Untagged
@@ -865,6 +865,43 @@ MonoBehaviour:
   SmokeBombCost: 20
   staminaUpgradeCost: 20
   extraStamina: 25
+--- !u!114 &7714256195726237891
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5536091296285609059}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bdfe23ef159c4644b729b415490bf6a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeSelectionUI
+  upgradeManager: {fileID: 44232037299227570}
+  panel: {fileID: 5447118848024573004}
+  cards:
+  - {fileID: 2553941793325134900}
+  RerollText: {fileID: 3885265046472459084}
+  upgrades:
+  - title: Extra Time
+    description: "Adds more time \t"
+    index: 0
+  - title: Smoke Bomb
+    description: Adds a smoke bomb to your inventory that can be dropped to get away
+      from a guard
+    index: 1
+  - title: Extra Stamina
+    description: Adds more stamina so you can run longer
+    index: 2
+  - title: Enemy Detection
+    description: Increases the range you can see enemies through walls by 15%
+    index: 3
+  - title: Expand Inventory
+    description: Increases the range you can see enemies through walls by 15%
+    index: 4
+  - title: Eyes on the Prize
+    description: See the nearest 3 pieces of treasure through walls!
+    index: 5
 --- !u!223 &3581931430636129961
 Canvas:
   m_ObjectHideFlags: 0
@@ -911,7 +948,7 @@ MonoBehaviour:
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
-  m_PresetInfoIsWorld: 1
+  m_PresetInfoIsWorld: 0
 --- !u!114 &4679612816941070177
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -937,33 +974,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5536091296285609059}
   m_CullTransparentMesh: 1
---- !u!114 &6031769274705564557
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5536091296285609059}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4bdfe23ef159c4644b729b415490bf6a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UpgradeSelectionUI
-  upgradeManager: {fileID: 44232037299227570}
-  panel: {fileID: 5536091296285609059}
-  cards:
-  - {fileID: 2553941793325134900}
-  RerollText: {fileID: 3885265046472459084}
-  upgrades:
-  - title: Extra Time
-    description: "Adds more Time\t"
-    index: 0
-  - title: Smoke Bomb
-    description: Adds a smoke bomb to your inventory
-    index: 1
-  - title: More Stamina
-    description: Run Longer!
-    index: 2
 --- !u!1 &5597629790159398654
 GameObject:
   m_ObjectHideFlags: 0
@@ -1085,13 +1095,13 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
+      - m_Target: {fileID: 7714256195726237891}
+        m_TargetAssemblyTypeName: UpgradeSelectionUI, Assembly-CSharp
+        m_MethodName: RerollUpgrade
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -1370,7 +1380,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 7714256195726237891}
         m_TargetAssemblyTypeName: UpgradeSelectionUI, Assembly-CSharp
         m_MethodName: CloseUpgradeMenu
         m_Mode: 1

@@ -58,30 +58,62 @@ public class UpgradeManager : MonoBehaviour
     public bool PurchaseUpgrade(int upgradeIndex)
     {
         bool purchaseSuccessful = false;
+		int cost = GetUpgradeCost(upgradeIndex);
 
-        switch (upgradeIndex)
-        {
-            case 0:
-                purchaseSuccessful = BuyExtraTime();
-                break;
-            case 1:
-                if (UpgradeData.HasSmokeBomb) purchaseSuccessful = false;
-                else if (PlayerStats.Money < SmokeBombCost)
-                {
-                    Debug.Log("You are Broke");
-                    purchaseSuccessful = false;
-                }
-                else
-                {
-                    PlayerStats.ChangeMoney(-SmokeBombCost);
-                    ObtainSmokeBomb();
-                    purchaseSuccessful = true;
-                }
-                break;
-            case 2:
-                purchaseSuccessful = BuyStaminaUpgrade();
-                break;
-        }
+		switch (upgradeIndex)
+		{
+			case 0: // Extra time
+				purchaseSuccessful = BuyExtraTime();
+				break;
+
+			case 1: // Smoke bomb
+				if (UpgradeData.HasSmokeBomb) purchaseSuccessful = false;
+				else if (PlayerStats.Money < SmokeBombCost)
+				{
+					Debug.Log("You are Broke");
+					purchaseSuccessful = false;
+				}
+				else
+				{
+					PlayerStats.ChangeMoney(-SmokeBombCost);
+					ObtainSmokeBomb();
+					purchaseSuccessful = true;
+				}
+				break;
+
+			case 2: // Extra Stamina
+				purchaseSuccessful = BuyStaminaUpgrade();
+				break;
+
+			case 3: // Enemy Detection
+				if (PlayerStats.Money >= cost)
+				{
+					PlayerStats.ChangeMoney(-cost);
+					print("radius before upgrade: " + PlayerStats.GuardDetectRadius);
+					PlayerStats.GuardDetectRadius *= 1.15f;
+					print("radius after upgrade: " + PlayerStats.GuardDetectRadius);
+					purchaseSuccessful = true;
+				}
+				break;
+
+			case 4: // Expand Inventory
+				if (PlayerStats.Money >= cost)
+				{
+					PlayerStats.ChangeMoney(-cost);
+					PlayerStats.InventorySize++;
+					purchaseSuccessful = true;
+				}
+				break;
+
+			case 5: // Eyes on the Prize
+				if (PlayerStats.Money >= cost)
+				{
+					PlayerStats.ChangeMoney(-cost);
+					PlayerStats.EyesOnPrizeUpgrade = true;
+					purchaseSuccessful = true;
+				}
+				break;
+		}
 
         if (purchaseSuccessful && purchaseSuccessClip != null)
         {
@@ -176,16 +208,15 @@ public class UpgradeManager : MonoBehaviour
 
     public int GetUpgradeCost(int upgradeIndex)
     {
-        switch (upgradeIndex)
-        {
-            case 0:
-                return timeUpgradeCost;
-            case 1:
-                return SmokeBombCost;
-            case 2:
-                return staminaUpgradeCost;
-            default:
-                return 0;
-        }
-    }
+		return upgradeIndex switch
+		{
+			0 => timeUpgradeCost,
+			1 => SmokeBombCost,
+			2 => staminaUpgradeCost,
+			3 => 30,
+			4 => 40,
+			5 => 80,
+			_ => 0,
+		};
+	}
 }

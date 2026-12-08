@@ -3,6 +3,8 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.EnhancedTouch;
 using ETouch = UnityEngine.InputSystem.EnhancedTouch;
 using Unity.Scripting.LifecycleManagement;
+using System.Collections.Generic;
+using System.Linq;
 
 public partial class PlayerTouchMovement : MonoBehaviour
 {
@@ -26,6 +28,7 @@ public partial class PlayerTouchMovement : MonoBehaviour
 	bool kbmTurning = false;
 	[SerializeField] InputAction kbmLook;
 	[SerializeField] InputAction kbmTest;
+	[SerializeField] GameObject lootPrefab;
 
 	protected Finger movementFinger;
 	Vector2 moveInput;
@@ -73,6 +76,19 @@ public partial class PlayerTouchMovement : MonoBehaviour
 		else if (!Running || moveInput.sqrMagnitude < 0.01f)
 		{
 			stamina = Mathf.Min(stamina + (staminaRecover * Time.fixedDeltaTime), maxStamina);
+		}
+
+		if (moveInput.sqrMagnitude > 0.01f && PlayerStats.EyesOnPrizeUpgrade)
+		{
+			foreach (LootProp gem in LootProp.allGems)
+			{
+				gem.SetSeeThrough(false);
+			}
+
+			foreach (LootProp gem in GetClosestThree(LootProp.allGems))
+			{
+				gem.SetSeeThrough(true);
+			}
 		}
 	}
 
@@ -172,6 +188,55 @@ public partial class PlayerTouchMovement : MonoBehaviour
 		return Running;
 	}
 
+	public List<LootProp> GetClosestThree(List<LootProp> list)
+	{
+		LootProp first = null;
+		LootProp second = null;
+		LootProp third = null;
+
+		float firstDist = float.MaxValue;
+		float secondDist = float.MaxValue;
+		float thirdDist = float.MaxValue;
+
+		foreach (LootProp p in list)
+		{
+			if (p == null) continue;
+			Transform t = p.transform;
+			if (t == null) continue;
+
+			float dist = (t.position - transform.position).sqrMagnitude;
+
+			if (dist < firstDist)
+			{
+				third = second;
+				thirdDist = secondDist;
+
+				second = first;
+				secondDist = firstDist;
+
+				first = p;
+				firstDist = dist;
+			}
+			else if (dist < secondDist)
+			{
+				third = second;
+				thirdDist = secondDist;
+
+				second = p;
+				secondDist = dist;
+			}
+			else if (dist < thirdDist)
+			{
+				third = p;
+				thirdDist = dist;
+			}
+		}
+
+		return new List<LootProp> { first, second, third }
+			 .Where(t => t != null)
+			 .ToList();
+	}
+
 	void OnKBMMove(InputAction.CallbackContext ctx)
 	{
 		moveInput = ctx.ReadValue<Vector2>();
@@ -190,7 +255,7 @@ public partial class PlayerTouchMovement : MonoBehaviour
 			{ charModelTargetAngle = (Mathf.Atan2(moveInput.x, moveInput.y) * Mathf.Rad2Deg) + cam.yaw; }
 		}
 	}
-	void OnKBMTest(InputAction.CallbackContext ctx) => AudioCueManager.PlayTestSound(transform.position);
+	void OnKBMTest(InputAction.CallbackContext ctx) => Instantiate(lootPrefab, transform.position + Vector3.up, Quaternion.identity);
 
 	void OnEnable()
 	{

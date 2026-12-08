@@ -333,6 +333,7 @@ MonoBehaviour:
       m_Action: Kbm Test
       m_Flags: 0
     m_Flags: 0
+  lootPrefab: {fileID: 8019664621828130348, guid: ada5b6cc84ba94b9f936d3159ae94673, type: 3}
 --- !u!114 &8266984550574199643
 MonoBehaviour:
   m_ObjectHideFlags: 0
