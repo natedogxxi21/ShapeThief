@@ -17,6 +17,7 @@ public class GameOverUI : MonoBehaviour
 	public void RestartGame()
 	{
 		Time.timeScale = 1f;
+		Exit_Level.currentLevel = 1;
 		SceneManager.LoadScene(0);
 		PlayerStats.ResetAllStats();
 	}

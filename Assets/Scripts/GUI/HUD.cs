@@ -170,7 +170,7 @@ public partial class HUD : MonoBehaviour
 
 	void OnMoneyChanged(int prev, int money)
 	{
-		moneyCounterText.text = $"${money}";
+		moneyCounterText.text = $"${money} / $ {Exit_Level.nextUpgradeMoney}";
 	}
 
 	void OnShiftEvent() => SetShiftAvailable(PlayerShift.Instance.ShiftAvailable);

@@ -29,7 +29,7 @@ public partial class Exit_Level : MonoBehaviour
 	public static int currentLevel = 1;
 
 
-	private int nextUpgradeMoney;
+	public static int nextUpgradeMoney;
 	private bool upgradeMenuOpen;
 	private bool playerInsidePad;
 
@@ -38,8 +38,8 @@ public partial class Exit_Level : MonoBehaviour
 		// Require additional money from the player's current balance.
 		nextUpgradeMoney = PlayerStats.Money + additionalMoneyRequired;
 
-		levelHighScore = 1;
 		
+
 
 
 		if (objectiveText != null)
