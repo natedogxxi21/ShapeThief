@@ -59,7 +59,7 @@ public class GuardHUD : MonoBehaviour
 		float distanceFactor = Mathf.Min(1f, curve / ((PlayerDistance - decayStart) + curve));
 		indicator.localScale = Vector3.one * Mathf.Pow(distanceFactor, 2);
 
-		print("hello?)");
+		//print("hello?)");
 
 		if (behaviour.finalChase != null)
 		{

@@ -30,6 +30,7 @@ public class DungeonCreator : MonoBehaviour
     public int startingRoomWidth = 15;
     public int startingRoomLength = 15;
 
+    public int additionalMoneyRequired = 20;
 
     [Range(0,2)]
     public int roomOffset;
@@ -101,6 +102,8 @@ private List<RoomGrid> roomGrids = new List<RoomGrid>();
                 spawnManager.IncreaseEnemySpawnChance();
                 Debug.Log("EnemySpawnChance Increased");
 
+                spawnManager.IncreaseLootSpawn();
+                Debug.Log("Loot Spawn Amount Added $20");
 
             }
             break;
@@ -177,6 +180,19 @@ private List<RoomGrid> roomGrids = new List<RoomGrid>();
             roomPosition,
             Quaternion.identity, 
             transform);
+
+            //Gets component from script Exit_Level, create value spawnedExit
+            Exit_Level spawnedExit = decorations.GetComponentInChildren<Exit_Level>();
+
+            if (spawnedExit != null)
+            {
+                //Calling SetAdditionalRequiredMoney from Exit_Level
+                spawnedExit.SetAdditionalMoneyRequired(additionalMoneyRequired);
+            }
+            else
+            {
+                Debug.LogWarning("Set Money Required not connected in ExitPad clone");
+            }
 
             Transform spawnPoint = decorations.transform.Find("PlayerSpawnPoint");
 

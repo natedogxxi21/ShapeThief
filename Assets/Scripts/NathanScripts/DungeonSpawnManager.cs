@@ -438,6 +438,11 @@ private SpawnCell GetAvailableEnemyCell(RoomGrid roomGrid)
 
     }
 
+    public void IncreaseLootSpawn()
+    {
+        additionalMoneyRequired += 20;
+    }
+
 }
 
 

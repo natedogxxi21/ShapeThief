@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections;
 using Unity.Scripting.LifecycleManagement;
+using Unity.Burst;
 
 public partial class Exit_Level : MonoBehaviour
 {
@@ -126,8 +127,23 @@ public partial class Exit_Level : MonoBehaviour
 
 		upgradeMenuOpen = true;
 
+		//Nathan code, I am adding so that the money needed increases over the levels.
+
 		UpgradeMenu.OpenUpgradeMenu(() =>
 		{
+	/*	
+			for (int i = 0; i < 5;)
+        {
+            currentLevel += 1;
+            Debug.Log("Level: " + currentLevel);
+            
+            if (currentLevel == 5 || currentLevel == 10 || currentLevel == 15 || currentLevel == 20 || currentLevel == 25 || currentLevel == 30)
+            {
+				additionalMoneyRequired += 20;
+			}
+
+		}
+		*/
 			// Require another additional amount after closing.
 			nextUpgradeMoney = PlayerStats.Money + additionalMoneyRequired;
 
@@ -160,8 +176,36 @@ public partial class Exit_Level : MonoBehaviour
         SceneManager.LoadScene("Nathan Scene");
 	}
 
+//function that we will connect to ExitPad initialize.
+
+public void SetAdditionalMoneyRequired(int amount)
+	{
+		additionalMoneyRequired = amount;
+		nextUpgradeMoney = PlayerStats.Money + additionalMoneyRequired;
+
+		UpdateExitVisibility();
+	}
 	public void RebuildDungeon()
 	{
+		
+		print(currentLevel);
+		if (currentLevel >= 1)
+		{
+			currentLevel++;
+			Debug.Log("Current Level: " + currentLevel);
+
+//Not connected to DungeonCreator Initiate Spawn Prefab ExxitPad
+			 if (currentLevel == 5 || currentLevel == 10 || currentLevel == 15 || currentLevel == 20 || currentLevel == 25 || currentLevel == 30)
+            {
+				additionalMoneyRequired += 20;
+				Debug.Log ("additionalMoneyRequired Increased!!");
+			}
+
+		}
+		//connecting additionalMoneyRequired from DungeonCreator.cs to the additionalMoneyRequired in here
+		dungeonCreator.additionalMoneyRequired = additionalMoneyRequired;
+
+		//Generates new Dungeon 
 		dungeonCreator.CreateDungeon();
 
 		if (levelHighScore >= 1)
@@ -169,16 +213,13 @@ public partial class Exit_Level : MonoBehaviour
 			levelHighScore++;
 		}
 
-		print(currentLevel);
-		if (currentLevel >= 1)
-		{
-			currentLevel++;
-		}
+
 		HUD.Instance.ShowLevel(currentLevel);
 
 		FindAnyObjectByType<CountdownTimer>().ResetTimer();
 
 		Debug.Log("LEVEL UP");
+
     }
 	
 	private void OnDestroy()
