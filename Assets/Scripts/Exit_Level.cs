@@ -9,7 +9,13 @@ using Unity.Burst;
 public partial class Exit_Level : MonoBehaviour
 {
 	[Header("Exit Requirements")]
-	[SerializeField] public int additionalMoneyRequired = 20;
+	int _additionalMoneyRequired = 20;
+	public int additionalMoneyRequired{get => _additionalMoneyRequired; set
+		{
+			_additionalMoneyRequired = value;
+			print(_additionalMoneyRequired);
+		}
+	}
 	[SerializeField] private GameObject seeBehindPad;
 	[SerializeField] private bool isTutorial;
 

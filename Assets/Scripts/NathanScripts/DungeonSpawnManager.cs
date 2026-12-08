@@ -217,7 +217,7 @@ public class DungeonSpawnManager : MonoBehaviour
             );
             
             // Add value of 20 to LootRequirement to match value of loot spawned.
-            LootRequirement += 20;
+          //  LootRequirement += 20;
             Debug.Log(" Loot Requirement: " + LootRequirement);
 
             cell.IsOccupied = true;
