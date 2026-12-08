@@ -79770,6 +79770,17 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1479618122}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1486318110 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3289596135954999062, guid: 767986d402e1d4c6fbf015e7259cfdcd, type: 3}
+  m_PrefabInstance: {fileID: 1509823630}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bdfe23ef159c4644b729b415490bf6a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeSelectionUI
 --- !u!1 &1486900748
 GameObject:
   m_ObjectHideFlags: 0
@@ -81125,6 +81136,22 @@ PrefabInstance:
     - target: {fileID: 6426980794540341402, guid: 767986d402e1d4c6fbf015e7259cfdcd, type: 3}
       propertyPath: m_fontSize
       value: 94.85
+      objectReference: {fileID: 0}
+    - target: {fileID: 6432807841220961559, guid: 767986d402e1d4c6fbf015e7259cfdcd, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1486318110}
+    - target: {fileID: 6432807841220961559, guid: 767986d402e1d4c6fbf015e7259cfdcd, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: CloseUpgradeMenu
+      objectReference: {fileID: 0}
+    - target: {fileID: 6432807841220961559, guid: 767986d402e1d4c6fbf015e7259cfdcd, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UpgradeSelectionUI, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6432807841220961559, guid: 767986d402e1d4c6fbf015e7259cfdcd, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 8402484480559052993, guid: 767986d402e1d4c6fbf015e7259cfdcd, type: 3}
       propertyPath: m_fontSize
