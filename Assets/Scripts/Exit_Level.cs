@@ -137,21 +137,9 @@ public partial class Exit_Level : MonoBehaviour
 
 		UpgradeMenu.OpenUpgradeMenu(() =>
 		{
-	/*	
-			for (int i = 0; i < 5;)
-        {
-            currentLevel += 1;
-            Debug.Log("Level: " + currentLevel);
-            
-            if (currentLevel == 5 || currentLevel == 10 || currentLevel == 15 || currentLevel == 20 || currentLevel == 25 || currentLevel == 30)
-            {
-				additionalMoneyRequired += 20;
-			}
-
-		}
-		*/
+	
 			// Require another additional amount after closing.
-			nextUpgradeMoney = PlayerStats.Money + additionalMoneyRequired;
+			//nextUpgradeMoney = PlayerStats.Money + additionalMoneyRequired;
 
 			upgradeMenuOpen = false;
 
@@ -188,7 +176,7 @@ public void SetAdditionalMoneyRequired(int amount)
 	{
 		additionalMoneyRequired = amount;
 		nextUpgradeMoney = PlayerStats.Money + additionalMoneyRequired;
-
+		
 		UpdateExitVisibility();
 	}
 	public void RebuildDungeon()

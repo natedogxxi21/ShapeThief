@@ -1,6 +1,10 @@
+using System.Buffers;
 using System.Collections.Generic;
+using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Analytics;
+using static DungeonCreator;
 
 public class DungeonSpawnManager : MonoBehaviour
 {
@@ -8,20 +12,21 @@ public class DungeonSpawnManager : MonoBehaviour
     public GameObject enemyPrefab;
     public GameObject itemPrefab;
 
+
  [Header("Prop Placement")]
     public PropSpawnLocation objectSpawnLocation = PropSpawnLocation.Anywhere;
 
     //Testing Spawns per room
 
     //EnemySpawning
-    [Range(0f, 1f)]
+    [UnityEngine.Range(0f, 1f)]
     public float enemySpawnChance = 0.55f;
 
     public int minEnemiesPerRoom = 1;
     public int maxEnemiesPerRooom = 2;
 
     //Item Spawning
-    [Range(0f, 1f)]
+    [UnityEngine.Range(0f, 1f)]
     public float itemSpawnChance = 0.5f;
 
     public float LootRequirement = 0;
@@ -36,6 +41,14 @@ public class DungeonSpawnManager : MonoBehaviour
     [Header("Room Props")]
     public List<PropSpawnSettings> props = new List<PropSpawnSettings>();
 
+//Adding a new Room Props List for the different rooms to pull props from their own lists. 
+
+    [Header("Room Type A")]
+    public List<PropSpawnSettings> propsA = new List<PropSpawnSettings>();
+
+    [Header("Room Type B")]
+    public List<PropSpawnSettings> propsB = new List<PropSpawnSettings>();
+
     public Collider[] collider;
 
     private List<RoomGrid> roomGrids;
@@ -49,6 +62,9 @@ public class DungeonSpawnManager : MonoBehaviour
         CenterOnly
     }
 
+    private RoomTypes randomState;
+
+
 
     [System.Serializable]
     public class PropSpawnSettings
@@ -56,7 +72,7 @@ public class DungeonSpawnManager : MonoBehaviour
         public string propName;
         public GameObject prefab;
 
-        [Range(0f, 1f)]
+        [UnityEngine.Range(0f, 1f)]
         public float spawnChance = 0.7f;
 
         public int minPerRoom = 1;
@@ -76,6 +92,9 @@ public class DungeonSpawnManager : MonoBehaviour
         additionalMoneyRequired = exitLevel.additionalMoneyRequired;
 
         lootProp = GetComponent<LootProp>();
+
+
+        //Debug.Log("Random State = Random Room, DungeonSpawnManager: " + randomRoom);
 
     }    
 
@@ -217,7 +236,7 @@ public class DungeonSpawnManager : MonoBehaviour
             );
             
             // Add value of 20 to LootRequirement to match value of loot spawned.
-          //  LootRequirement += 20;
+            LootRequirement += 20;
             Debug.Log(" Loot Requirement: " + LootRequirement);
 
             cell.IsOccupied = true;
@@ -226,7 +245,12 @@ public class DungeonSpawnManager : MonoBehaviour
 
     private void SpawnObjects(RoomGrid roomGrid)
     {
-       foreach (PropSpawnSettings prop in props)
+        //Instead of trying to squeeze propsA or propsB into this foreach, we should have a check up here that checks the room type first.
+       if (roomGrid.RoomType == RoomTypes.GreenRooms)
+        {
+            Debug.Log("Green Room is Here");
+
+        foreach (PropSpawnSettings prop in props)
         {
             if (prop == null || prop.prefab == null)
             continue;
@@ -270,6 +294,23 @@ public class DungeonSpawnManager : MonoBehaviour
                  roomGrid.OccupyFootprint(cell, footprint, spawnedProp);
              }
         }
+        }
+
+        else if (roomGrid.RoomType == RoomTypes.BlueRooms)
+        {
+            Debug.Log("Blue Room is Here!!");
+            return;
+        }
+
+        else if (roomGrid.RoomType == RoomTypes.YellowRooms)
+        {
+            Debug.Log("Yellow Room is Here!!!");
+            return;
+        }
+        
+        //if DungeonCreator.RoomTypes.randomRoom  
+
+      
     }
 
     //Now with those 3 categories made. We make void for the GetAvailable[]Cell

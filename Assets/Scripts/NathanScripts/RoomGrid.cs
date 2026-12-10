@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Unity.Hierarchy;
 using UnityEngine;
 using UnityEngine.UIElements;
+using static DungeonCreator;
 
 public class RoomGrid
 {
@@ -9,9 +10,11 @@ public class RoomGrid
 
     public List<SpawnCell> Cells { get; private set; }
 
-    public RoomGrid(RoomNode room)
+    public RoomTypes RoomType {get; private set;}
+    public RoomGrid(RoomNode room, RoomTypes roomType)
     {
         Room = room;
+        RoomType = roomType;
         Cells = new List<SpawnCell>();
 
         Debug.Log(

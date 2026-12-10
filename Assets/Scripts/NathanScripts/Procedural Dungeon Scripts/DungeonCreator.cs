@@ -6,6 +6,8 @@ using JetBrains.Annotations;
 using UnityEngine;
 using UnityEngine.UIElements;
 using System.Diagnostics.Metrics;
+using  Random = UnityEngine.Random;
+using NUnit.Framework;
 
 public class DungeonCreator : MonoBehaviour
 {
@@ -17,9 +19,9 @@ public class DungeonCreator : MonoBehaviour
     public int maxIterations;
     public int corridorWidth;
     public Material material;
-    [Range(0.0f, 0.3f)]
+    [UnityEngine.Range(0.0f, 0.3f)]
     public float roomBottomCornerModifier;
-    [Range(0.7f, 1.0f)]
+    [UnityEngine.Range(0.7f, 1.0f)]
     public float roomTopCornerModifier;
 
 
@@ -32,12 +34,12 @@ public class DungeonCreator : MonoBehaviour
 
     public int additionalMoneyRequired = 20;
 
-    [Range(0,2)]
+    [UnityEngine.Range(0,2)]
     public int roomOffset;
 
     [Header("Extra Corridors")]
 
-    [Range(0f, 1f)]
+    [UnityEngine.Range(0f, 1f)]
     public float extraCorridorChance = 0.25f;
 
     public int maxExtraCorridors = 3;
@@ -59,6 +61,14 @@ public class DungeonCreator : MonoBehaviour
     List<Vector3Int> possibleDoorHorizontalPosition;
     List<Vector3Int> possibleWallHorizontalPosition;
     List<Vector3Int> possibleWallVerticalPosition;
+
+public enum RoomTypes
+    {
+        GreenRooms,
+        BlueRooms,
+        YellowRooms
+    }
+    public static RoomTypes randomRoom;
 
 //Adding new Room Grid identifications
 private List<RoomGrid> roomGrids = new List<RoomGrid>();
@@ -161,11 +171,25 @@ private List<RoomGrid> roomGrids = new List<RoomGrid>();
           //Only creats a spawn grid for actual rooms
             if (listOfRooms[i] is RoomNode room)
             {
-                RoomGrid grid = new RoomGrid(room);
+                var values = Enum.GetValues(typeof(RoomTypes));
+                int randomIndex = Random.Range(0, values.Length);
+                RoomTypes randomRoom = (RoomTypes)values.GetValue(randomIndex);
+                
+                //We are storing randomRoom into RoomGrid so that DungeonSpawnManager can access randomRoom through
+                RoomGrid grid = new RoomGrid(room, randomRoom);
                 roomGrids.Add(grid);
+
+                // Assigning random room types to list of rooms!!
+                
+                //RoomTypes randomRoom = (RoomTypes)values.GetValue(randomIndex);
+
+
+                Debug.Log("Random Room Assigned: " + randomRoom);
+                
 
             }
             //This will allow the first node to be our starting room before branching to more rooms
+
         }  
          
         if (startingRoom != null && startingRoomPrefab != null)
@@ -266,7 +290,8 @@ private List<RoomGrid> roomGrids = new List<RoomGrid>();
         return;
 
         Gizmos.color = Color.green;
-
+//I think I can create an enum or something of the sort here, It will then change the gizmo color to an assigned color based off a random int in range function
+//After assigning different colors to different rooms, we can then assign different props to those rooms by checking if Gizmos.color =
         
         foreach (RoomGrid grid in roomGrids)
         {
